@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Romel & Mayra</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #0f2027, #2c5364);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* PORTADA */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+  url('portada.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+h1 {
+  font-size: 60px;
+  animation: slideUp 2s ease;
+}
+
+@keyframes slideUp {
+  from {transform: translateY(50px); opacity:0;}
+  to {transform: translateY(0); opacity:1;}
+}
+
+/* TARJETAS */
+.section {
+  padding: 40px;
+  margin: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.95);
+  color: #0f2027;
+  animation: fadeIn 1.5s ease;
+}
+
+/* BOTONES */
+button {
+  padding: 12px 25px;
+  background: #1e90ff;
+  border: none;
+  color: white;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* IMÁGENES */
+img {
+  width: 90%;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+/* CONTADOR */
+.countdown {
+  font-size: 30px;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<div class="hero">
+  <h1>Romel & Mayra 💍</h1>
+  <h2>Nos casamos</h2>
+</div>
+
+<!-- PADRES -->
+<div class="section">
+  <h2>Nuestros Padres</h2>
+  <p><strong>Novio:</strong> Victor y Elsa</p>
+  <p><strong>Novia:</strong> Pedro y Carmen</p>
+</div>
+
+<!-- RELIGIOSA -->
+<div class="section">
+  <h2>Ceremonia Religiosa</h2>
+  <p>🕗 8:00 AM</p>
+  <p>📍 Av. 3 de Noviembre 628, San Martín de Pangoa</p>
+
+  <button onclick="window.open('https://maps.app.goo.gl/M72dz9AaKTGJe8Ck6')">
+    Ver ubicación
+  </button>
+</div>
+
+<!-- CIVIL -->
+<div class="section">
+  <h2>Ceremonia Civil</h2>
+  <p>🕚 11:00 AM</p>
+  <p>📍 Catarata Valle Sagrado de los Incas</p>
+
+  <img src="catarata.jpg">
+
+  <br><br>
+
+  <button onclick="window.open('https://maps.app.goo.gl/U71DTW6d3gLMj1xm9')">
+    Ver ubicación
+  </button>
+</div>
+
+<!-- VESTIMENTA -->
+<div class="section">
+  <h2>Código de vestimenta</h2>
+  <p>Libre elección 🤍</p>
+</div>
+
+<!-- CONTADOR -->
+<div class="section">
+  <h2>Faltan</h2>
+  <div id="countdown" class="countdown"></div>
+</div>
+
+<!-- RSVP -->
+<div class="section">
+  <h2>Confirma tu asistencia</h2>
+
+  <button onclick="window.open('https://wa.me/51948952702?text=Confirmo%20mi%20asistencia%20a%20su%20boda')">
+    Confirmar por WhatsApp
+  </button>
+</div>
+
+<!-- MUSICA -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const weddingDate = new Date("June 26, 2026 08:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+  document.getElementById("countdown").innerHTML =
+    days + " días " + hours + " horas";
+}, 1000);
+</script>
+
+</body>
+</html>
